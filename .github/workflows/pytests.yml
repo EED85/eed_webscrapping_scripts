@@ -8,12 +8,14 @@ on:
   workflow_dispatch:
 
 jobs:
- run:
+  run:
     runs-on: ubuntu-latest
     steps:
       - name: run pytests
-        uses: EED-Solutions/eed_gha_workflows/.github/actions/pytests@main
+        uses: EED-Solutions/eed_composite_actions/.github/actions/pytests@0.1.0
         with:
+          python_version: "3.12"
+          version-file: ""
           encryption_password: ${{ secrets.ENCRYPTION_PASWORD }}
           encryption_result: ${{ secrets.ENCRYPTION_RESULT }}
           encryption_salt: ${{ secrets.ENCRYPTION_SALT }}
