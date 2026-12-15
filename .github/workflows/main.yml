@@ -13,12 +13,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: "checkout repository"
-        uses: EED-Solutions/eed_gha_workflows/.github/actions/checkout_code@main
+        uses: EED-Solutions/eed_composite_actions/.github/actions/checkout_code@0.1.0
         with:
           fetch-tags: true
           fetch-depth: 0
+          submodules: false
       - name: install duckdb
-        uses: EED-Solutions/eed_gha_workflows/.github/actions/install_duckdb@main
+        uses: EED-Solutions/eed_composite_actions/.github/actions/install_duckdb@0.1.0
       - name: Get latest release tag
         id: get-latest-release
         run: |
@@ -26,15 +27,17 @@ jobs:
           echo "tag=$latest_tag" >> $GITHUB_OUTPUT
           echo $latest_tag
       - name: Checkout latest release
-        uses: EED-Solutions/eed_gha_workflows/.github/actions/checkout_code@main
+        uses: EED-Solutions/eed_composite_actions/.github/actions/checkout_code@0.1.0
         with:
           ref: ${{ steps.get-latest-release.outputs.tag }}
+          submodules: false
       - name: "install uv and python"
-        uses: EED-Solutions/eed_gha_workflows/.github/actions/install_uv@main
+        uses: EED-Solutions/eed_composite_actions/.github/actions/install_uv@0.1.0
         with:
-            version-file: .python-version
+          python-version: "3.12"
+          enable-cache: true
       - name: set up python environment
-        uses: EED-Solutions/eed_gha_workflows/.github/actions/set_up_py_env@main
+        uses: EED-Solutions/eed_composite_actions/.github/actions/set_up_py_env@0.1.0
       - name: Run script
         env:
           MD_TOKEN: ${{ secrets.MD_TOKEN }}
